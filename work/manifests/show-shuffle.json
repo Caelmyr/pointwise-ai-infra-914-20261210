@@ -1,0 +1,82 @@
+{
+  "racks": [
+    {
+      "book": {
+        "run": "show-shuffle",
+        "title": "showcase 乱序分片",
+        "expected": 4
+      },
+      "shards": [
+        {
+          "run": "show-shuffle",
+          "shard": "arrives-first",
+          "slots": [
+            {
+              "scan": "scan-a-return",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            null,
+            {
+              "scan": "scan-d",
+              "pane": "pane-d",
+              "color": "rose",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "show-shuffle",
+          "shard": "middle",
+          "slots": [
+            {
+              "scan": "scan-c",
+              "pane": "pane-c",
+              "color": "green",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-a",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "show-shuffle",
+          "shard": "arrives-last",
+          "slots": [
+            null,
+            {
+              "scan": "scan-b",
+              "pane": "pane-b",
+              "color": "blue",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        }
+      ],
+      "estimate": {
+        "id": "show-shuffle-estimate",
+        "run": "show-shuffle"
+      }
+    }
+  ]
+}

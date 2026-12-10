@@ -51,8 +51,59 @@ class TestYieldFit(BenchCase):
         other = self.load('even')
         self.assertEqual(main['mean_count'], other['mean_count'])
         self.assertNotEqual(main['is_uniform'], other['is_uniform'])
-        self.assertEqual(main['survivals'], other['survivals'])
+        # The item-wise law keeps each physical pane's own score: the mixed
+        # showcase rack is not collapsed into the average 1/2 binomial.
+        self.assertEqual(main['distribution'], [
+            {'count': 0, 'chance': {'n': 9, 'd': 256}},
+            {'count': 1, 'chance': {'n': 15, 'd': 64}},
+            {'count': 2, 'chance': {'n': 59, 'd': 128}},
+            {'count': 3, 'chance': {'n': 15, 'd': 64}},
+            {'count': 4, 'chance': {'n': 9, 'd': 256}}])
+        self.assertEqual(main['survivals'][2]['chance'], {'n': 187, 'd': 256})
+        self.assertEqual(other['survivals'][2]['chance'], {'n': 11, 'd': 16})
+        self.assertNotEqual(main['survivals'], other['survivals'])
         self.assertEqual(self.call('upside', 'showcase-estimate')['minimum'], 3)
+
+    def test_showcase_distribution_is_stable_across_one_shard_shuffle_gaps_and_dupes(self):
+        canonical = self.load('showcase')
+        source = scenario('showcase')['racks'][0]
+        rows = [value for part in source['shards'] for value in part['slots'] if value]
+        forecast_keys = ('present', 'complete', 'mean_count', 'averaged_chance', 'nominal_chance',
+                         'is_uniform', 'variance', 'method', 'distribution', 'survivals')
+
+        def forecast(report):
+            return {key: report[key] for key in forecast_keys}
+
+        variants = {
+            'show-one': [{'run': 'show-one', 'shard': 'single-piece', 'slots': rows}],
+            'show-shuffle': [
+                {'run': 'show-shuffle', 'shard': 'arrives-first', 'slots': [rows[4], None, rows[3]]},
+                {'run': 'show-shuffle', 'shard': 'middle', 'slots': [rows[2], rows[0]]},
+                {'run': 'show-shuffle', 'shard': 'arrives-last', 'slots': [None, rows[1]]}],
+            'show-gaps': [
+                {'run': 'show-gaps', 'shard': 'gap-north', 'slots': [None, rows[1], None, rows[0]]},
+                {'run': 'show-gaps', 'shard': 'gap-south', 'slots': [rows[3], None, rows[2], None]},
+                {'run': 'show-gaps', 'shard': 'last-partial', 'slots': [rows[4], None]}],
+            'show-dup': [
+                {'run': 'show-dup', 'shard': 'full-report', 'slots': rows},
+                {'run': 'show-dup', 'shard': 'full-report', 'slots': rows},
+                {'run': 'show-dup', 'shard': 'same-scan-again', 'slots': [rows[0]]},
+                {'run': 'show-dup', 'shard': 'alias-again', 'slots': [rows[4]]}],
+        }
+        from prismbench.workflow import BenchService
+
+        self.desk = BenchService(self.path.with_name('variants.sqlite'))
+        for run, shards in variants.items():
+            self.call('open', {'run': run, 'title': '变体试架', 'expected': 4})
+            for shard in shards:
+                self.call('shard', shard)
+            report = self.call('estimate', {'id': run + '-estimate', 'run': run})
+            self.assertEqual(report['present'], 4)
+            self.assertTrue(report['complete'])
+            self.assertEqual(forecast(report), forecast(canonical))
+            self.assertEqual(self.call('aliases', run, 'pane-a')['scans'],
+                             ['scan-a', 'scan-a-return'])
+        self.assertEqual(self.call('layout', 'show-gaps')['padding'], 5)
 
     def test_exact_interval_and_percentile_have_defined_edges(self):
         self.load()

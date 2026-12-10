@@ -1,0 +1,444 @@
+{
+  "after_failed_attempt": {
+    "consumed_scan_a": {
+      "box": null,
+      "run": "showcase",
+      "scan": "scan-a"
+    },
+    "packing_totals": {
+      "models": [],
+      "packed": 0,
+      "run": "showcase"
+    },
+    "plan_state": {
+      "base": "studio",
+      "plan": "day-plan",
+      "spare": "demonstrator",
+      "state": "held"
+    },
+    "spare": {
+      "color": "rose",
+      "glass": "spare-rose",
+      "spare": "demonstrator",
+      "status": "held",
+      "witness": "certificate-a"
+    },
+    "stock_portable": {
+      "allocated": 0,
+      "base": "portable",
+      "free": 1,
+      "label": "两窗便携",
+      "quantity": 1,
+      "used": 0,
+      "windows": 2
+    },
+    "stock_studio": {
+      "allocated": 1,
+      "base": "studio",
+      "free": 0,
+      "label": "三窗常设",
+      "quantity": 1,
+      "used": 0,
+      "windows": 3
+    }
+  },
+  "bad_pack_refused": {
+    "message": "two scan records resolve to the same physical original; one pane fills one window",
+    "reason": "duplicate-pane"
+  },
+  "bad_pack_request": {
+    "box": "open-day-box",
+    "minute": 16,
+    "packer": "xu",
+    "plan": "day-plan",
+    "scans": [
+      "scan-a",
+      "scan-a-return"
+    ]
+  },
+  "checks": [
+    {
+      "actual": {
+        "clears_floor": true,
+        "materials_available": true,
+        "modeled_tail": {
+          "d": 256,
+          "n": 187
+        },
+        "needed_from_rack": 2,
+        "recommendation": "queue",
+        "windows": 3
+      },
+      "check": "same valid showcase decision schedules wide plan",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "as_of": 16,
+        "pane": "pane-a",
+        "run": "showcase",
+        "scans": [
+          "scan-a",
+          "scan-a-return"
+        ],
+        "status": "clear"
+      },
+      "check": "both aliases are clear for the same pane-a",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": "duplicate-pane",
+      "check": "same-pane double scan pack refused with duplicate-pane",
+      "expected": "duplicate-pane",
+      "ok": true
+    },
+    {
+      "actual": "missing",
+      "check": "no box is sealed after the failed attempt",
+      "expected": "missing",
+      "ok": true
+    },
+    {
+      "actual": {
+        "already_packed": false,
+        "base": "studio",
+        "fresh_windows": 2,
+        "plan": "day-plan",
+        "reserved_spare": "demonstrator"
+      },
+      "check": "plan still has no packed box",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "allocated": 1,
+        "base": "studio",
+        "free": 0,
+        "label": "三窗常设",
+        "quantity": 1,
+        "used": 0,
+        "windows": 3
+      },
+      "check": "studio base remains held (allocated=1, used=0)",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": "held",
+      "check": "demonstrator spare remains held, not used",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "allocated": 0,
+        "base": "portable",
+        "free": 1,
+        "label": "两窗便携",
+        "quantity": 1,
+        "used": 0,
+        "windows": 2
+      },
+      "check": "portable base untouched",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "models": [],
+        "packed": 0,
+        "run": "showcase"
+      },
+      "check": "no packed boxes for showcase",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "box": null,
+        "run": "showcase",
+        "scan": "scan-a"
+      },
+      "check": "scan-a not consumed",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "base": "studio",
+        "plan": "day-plan",
+        "spare": "demonstrator",
+        "state": "held"
+      },
+      "check": "plan commitment still held",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "base": "studio",
+        "plan": "day-plan",
+        "spare": "demonstrator",
+        "state": "held"
+      },
+      "check": "after reopen the held reservation is still readable",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": [
+        {
+          "as_of": 16,
+          "color": "amber",
+          "pane": "pane-a",
+          "scans": [
+            "scan-a",
+            "scan-a-return"
+          ],
+          "status": "clear"
+        },
+        {
+          "as_of": 16,
+          "color": "blue",
+          "pane": "pane-b",
+          "scans": [
+            "scan-b"
+          ],
+          "status": "clear"
+        }
+      ],
+      "check": "now pane-a and pane-b are consistently clear",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": [
+        {
+          "color": "amber",
+          "kind": "run",
+          "pane": "pane-a",
+          "slot": 1,
+          "source": "scan-a"
+        },
+        {
+          "color": "blue",
+          "kind": "run",
+          "pane": "pane-b",
+          "slot": 2,
+          "source": "scan-b"
+        },
+        {
+          "color": "rose",
+          "kind": "certified-spare",
+          "pane": "spare-rose",
+          "slot": 3,
+          "source": "certificate-a"
+        }
+      ],
+      "check": "successful box has three windows in the fixed order",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "allocated": 0,
+        "base": "studio",
+        "free": 0,
+        "label": "三窗常设",
+        "quantity": 1,
+        "used": 1,
+        "windows": 3
+      },
+      "check": "studio charged exactly once by the successful pack",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": {
+        "color": "rose",
+        "glass": "spare-rose",
+        "spare": "demonstrator",
+        "status": "used",
+        "witness": "certificate-a"
+      },
+      "check": "spare now used by the successful pack",
+      "expected": null,
+      "ok": true
+    },
+    {
+      "actual": [
+        {
+          "box": "open-day-box",
+          "rotate_to": 2,
+          "slot": 1,
+          "window": {
+            "color": "amber",
+            "kind": "run",
+            "pane": "pane-a",
+            "slot": 1,
+            "source": "scan-a"
+          }
+        },
+        {
+          "box": "open-day-box",
+          "rotate_to": 3,
+          "slot": 2,
+          "window": {
+            "color": "blue",
+            "kind": "run",
+            "pane": "pane-b",
+            "slot": 2,
+            "source": "scan-b"
+          }
+        },
+        {
+          "box": "open-day-box",
+          "rotate_to": 1,
+          "slot": 3,
+          "window": {
+            "color": "rose",
+            "kind": "certified-spare",
+            "pane": "spare-rose",
+            "slot": 3,
+            "source": "certificate-a"
+          }
+        }
+      ],
+      "check": "teacher reads all three actual panes in rotation",
+      "expected": null,
+      "ok": true
+    }
+  ],
+  "good_pack": {
+    "base": "studio",
+    "order": "open-day",
+    "request": {
+      "box": "open-day-box",
+      "minute": 16,
+      "packer": "xu",
+      "plan": "day-plan",
+      "scans": [
+        "scan-a",
+        "scan-b"
+      ]
+    },
+    "run": "showcase",
+    "seal": "5827d8d28e854a1f7bb5f447bba481be1cfc54828af7f9cd7431bda291b4665a",
+    "spare": "demonstrator",
+    "windows": [
+      {
+        "color": "amber",
+        "kind": "run",
+        "pane": "pane-a",
+        "slot": 1,
+        "source": "scan-a"
+      },
+      {
+        "color": "blue",
+        "kind": "run",
+        "pane": "pane-b",
+        "slot": 2,
+        "source": "scan-b"
+      },
+      {
+        "color": "rose",
+        "kind": "certified-spare",
+        "pane": "spare-rose",
+        "slot": 3,
+        "source": "certificate-a"
+      }
+    ]
+  },
+  "phase1_witnesses": [
+    {
+      "minute": 10,
+      "operator": "lin",
+      "result": "clear",
+      "run": "showcase",
+      "scan": "scan-a"
+    },
+    {
+      "minute": 11,
+      "operator": "lin",
+      "result": "clear",
+      "run": "showcase",
+      "scan": "scan-a-return"
+    }
+  ],
+  "phases": [],
+  "receipt": {
+    "base": "studio",
+    "box": "open-day-box",
+    "holder": "lu",
+    "order": "open-day",
+    "received_at": 18,
+    "seal": "5827d8d28e854a1f7bb5f447bba481be1cfc54828af7f9cd7431bda291b4665a",
+    "windows": [
+      {
+        "color": "amber",
+        "kind": "run",
+        "pane": "pane-a",
+        "slot": 1,
+        "source": "scan-a"
+      },
+      {
+        "color": "blue",
+        "kind": "run",
+        "pane": "pane-b",
+        "slot": 2,
+        "source": "scan-b"
+      },
+      {
+        "color": "rose",
+        "kind": "certified-spare",
+        "pane": "spare-rose",
+        "slot": 3,
+        "source": "certificate-a"
+      }
+    ]
+  },
+  "series": {
+    "box": "open-day-box",
+    "views": [
+      {
+        "box": "open-day-box",
+        "rotate_to": 2,
+        "slot": 1,
+        "window": {
+          "color": "amber",
+          "kind": "run",
+          "pane": "pane-a",
+          "slot": 1,
+          "source": "scan-a"
+        }
+      },
+      {
+        "box": "open-day-box",
+        "rotate_to": 3,
+        "slot": 2,
+        "window": {
+          "color": "blue",
+          "kind": "run",
+          "pane": "pane-b",
+          "slot": 2,
+          "source": "scan-b"
+        }
+      },
+      {
+        "box": "open-day-box",
+        "rotate_to": 1,
+        "slot": 3,
+        "window": {
+          "color": "rose",
+          "kind": "certified-spare",
+          "pane": "spare-rose",
+          "slot": 3,
+          "source": "certificate-a"
+        }
+      }
+    ]
+  }
+}

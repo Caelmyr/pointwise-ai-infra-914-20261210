@@ -1,0 +1,68 @@
+{
+  "racks": [
+    {
+      "book": {
+        "run": "show-one",
+        "title": "showcase 一片合批",
+        "expected": 4
+      },
+      "shards": [
+        {
+          "run": "show-one",
+          "shard": "single-piece",
+          "slots": [
+            {
+              "scan": "scan-a",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-b",
+              "pane": "pane-b",
+              "color": "blue",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-c",
+              "pane": "pane-c",
+              "color": "green",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-d",
+              "pane": "pane-d",
+              "color": "rose",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-a-return",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        }
+      ],
+      "estimate": {
+        "id": "show-one-estimate",
+        "run": "show-one"
+      }
+    }
+  ]
+}

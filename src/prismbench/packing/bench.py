@@ -39,7 +39,11 @@ class Assembly:
         passed = self.inspection.passing(plan['run'], request['scans'])
         if any(row['minute'] > request['minute'] for row in passed):
             raise Rejected('minute', 'a pane was not cleared by the actual packing minute')
-        fit(kit, [row['pane'] for row in passed], spare)
+        physical_panes = [row['pane'] for row in passed]
+        if len(set(physical_panes)) != len(physical_panes):
+            raise Rejected('duplicate-pane',
+                           'two scan records resolve to the same physical original; one pane fills one window')
+        fit(kit, physical_panes, spare)
         for item in passed:
             visited = self.db.execute('SELECT box FROM assembly_scan WHERE run=? AND scan=?', (plan['run'], item['scan'])).fetchone()
             if visited:

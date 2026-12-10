@@ -16,17 +16,50 @@ class TestOrders(BenchCase):
         self.assertEqual(self.call('spare-status', 'demonstrator')['status'], 'available')
 
     def test_gate_refuses_nominal_deficit_until_staff_note(self):
-        self.load('showcase')
+        self.load('even')
         self.supplies()
-        self.book('showcase')
-        command = self.proposal('showcase', wide=True)
+        self.book('even')
+        command = self.proposal('even', wide=False)
+        self.assertEqual(self.call('quote', command)['quoted']['modeled_tail'], {'n': 11, 'd': 16})
         self.assertEqual(self.call('quote', command)['quoted']['recommendation'], 'hold')
         with self.assertRaisesRegex(Rejected, 'below the queue'):
             self.call('schedule', command)
-        self.assertEqual(self.call('spare-status', 'demonstrator')['status'], 'available')
+        self.assertEqual(self.call('stock', 'portable')['allocated'], 0)
         authority = {'worker': 'lin', 'reason': '教具台主管人工指定验片设计'}
         self.assertEqual(self.call('schedule', command, authority)['review_note'], authority)
-        self.assertEqual(self.call('pending-material', 'showcase')['waiting_for_material'][0]['needed_fresh'], 2)
+        self.assertEqual(self.call('pending-material', 'even')['waiting_for_material'][0]['needed_fresh'], 2)
+
+    def test_showcase_and_even_reach_different_real_scheduling_decisions(self):
+        self.load('showcase')
+        self.load('even')
+        self.supplies()
+        self.book('showcase', order='open-day')
+        self.book('even', order='even-day')
+        showcase = self.proposal('showcase', wide=True, plan='day-plan', order='open-day')
+        even = self.proposal('even', wide=False, plan='even-plan', order='even-day')
+        quoted_show = self.call('quote', showcase)['quoted']
+        quoted_even = self.call('quote', even)['quoted']
+        self.assertEqual(quoted_show['modeled_tail'], {'n': 187, 'd': 256})
+        self.assertTrue(quoted_show['clears_floor'])
+        self.assertEqual(quoted_show['recommendation'], 'queue')
+        self.assertEqual(quoted_even['modeled_tail'], {'n': 11, 'd': 16})
+        self.assertFalse(quoted_even['clears_floor'])
+        self.assertEqual(quoted_even['recommendation'], 'hold')
+        # The mixed-source showcase crosses the 7/10 line through the real
+        # scheduling entry with no manual review credential.
+        planned = self.call('schedule', showcase)
+        self.assertIsNone(planned['review_note'])
+        self.assertEqual(self.call('spare-status', 'demonstrator')['status'], 'held')
+        self.assertEqual(self.call('stock', 'studio')['allocated'], 1)
+        # The uniform half-odds rack is refused at the same entry...
+        with self.assertRaisesRegex(Rejected, 'below the queue'):
+            self.call('schedule', even)
+        self.assertEqual(self.call('stock', 'portable')['allocated'], 0)
+        # ...and only a saved staff review note can cross its line.
+        note = {'worker': 'lin', 'reason': '公开课机动加开，主管复核'}
+        crossed = self.call('schedule', even, note)
+        self.assertEqual(crossed['review_note'], note)
+        self.assertEqual(self.call('stock', 'portable')['allocated'], 1)
 
     def test_signed_plan_replay_keeps_one_reservation(self):
         initial = self.configure(wide=True)

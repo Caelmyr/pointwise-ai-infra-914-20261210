@@ -1,0 +1,420 @@
+{
+  "db": "/workspace/var/variants.sqlite",
+  "failures": [],
+  "floor": {
+    "d": 10,
+    "n": 7
+  },
+  "records": {
+    "show-dup": {
+      "gate_need_2": {
+        "above_floor": true,
+        "chance": {
+          "d": 256,
+          "n": 187
+        },
+        "required": 2
+      },
+      "layout": {
+        "capacity": 7,
+        "padding": 0,
+        "shards": 3
+      },
+      "mean_count": {
+        "d": 1,
+        "n": 2
+      },
+      "pane_a_scans": [
+        "scan-a",
+        "scan-a-return"
+      ],
+      "pane_ids": [
+        "pane-a",
+        "pane-b",
+        "pane-c",
+        "pane-d"
+      ],
+      "physical_panes": 4,
+      "pmf": [
+        [
+          0,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ],
+        [
+          1,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          2,
+          {
+            "d": 128,
+            "n": 59
+          }
+        ],
+        [
+          3,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          4,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ]
+      ],
+      "quote": {
+        "clears_floor": true,
+        "materials_available": true,
+        "modeled_tail": {
+          "d": 256,
+          "n": 187
+        },
+        "needed_from_rack": 2,
+        "recommendation": "queue",
+        "windows": 2
+      },
+      "tail_at_least_2": {
+        "d": 256,
+        "n": 187
+      }
+    },
+    "show-gaps": {
+      "gate_need_2": {
+        "above_floor": true,
+        "chance": {
+          "d": 256,
+          "n": 187
+        },
+        "required": 2
+      },
+      "layout": {
+        "capacity": 10,
+        "padding": 5,
+        "shards": 3
+      },
+      "mean_count": {
+        "d": 1,
+        "n": 2
+      },
+      "pane_a_scans": [
+        "scan-a",
+        "scan-a-return"
+      ],
+      "pane_ids": [
+        "pane-a",
+        "pane-b",
+        "pane-c",
+        "pane-d"
+      ],
+      "physical_panes": 4,
+      "pmf": [
+        [
+          0,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ],
+        [
+          1,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          2,
+          {
+            "d": 128,
+            "n": 59
+          }
+        ],
+        [
+          3,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          4,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ]
+      ],
+      "quote": {
+        "clears_floor": true,
+        "materials_available": true,
+        "modeled_tail": {
+          "d": 256,
+          "n": 187
+        },
+        "needed_from_rack": 2,
+        "recommendation": "queue",
+        "windows": 2
+      },
+      "tail_at_least_2": {
+        "d": 256,
+        "n": 187
+      }
+    },
+    "show-one": {
+      "gate_need_2": {
+        "above_floor": true,
+        "chance": {
+          "d": 256,
+          "n": 187
+        },
+        "required": 2
+      },
+      "layout": {
+        "capacity": 5,
+        "padding": 0,
+        "shards": 1
+      },
+      "mean_count": {
+        "d": 1,
+        "n": 2
+      },
+      "pane_a_scans": [
+        "scan-a",
+        "scan-a-return"
+      ],
+      "pane_ids": [
+        "pane-a",
+        "pane-b",
+        "pane-c",
+        "pane-d"
+      ],
+      "physical_panes": 4,
+      "pmf": [
+        [
+          0,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ],
+        [
+          1,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          2,
+          {
+            "d": 128,
+            "n": 59
+          }
+        ],
+        [
+          3,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          4,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ]
+      ],
+      "quote": {
+        "clears_floor": true,
+        "materials_available": true,
+        "modeled_tail": {
+          "d": 256,
+          "n": 187
+        },
+        "needed_from_rack": 2,
+        "recommendation": "queue",
+        "windows": 2
+      },
+      "tail_at_least_2": {
+        "d": 256,
+        "n": 187
+      }
+    },
+    "show-shuffle": {
+      "gate_need_2": {
+        "above_floor": true,
+        "chance": {
+          "d": 256,
+          "n": 187
+        },
+        "required": 2
+      },
+      "layout": {
+        "capacity": 7,
+        "padding": 2,
+        "shards": 3
+      },
+      "mean_count": {
+        "d": 1,
+        "n": 2
+      },
+      "pane_a_scans": [
+        "scan-a",
+        "scan-a-return"
+      ],
+      "pane_ids": [
+        "pane-a",
+        "pane-b",
+        "pane-c",
+        "pane-d"
+      ],
+      "physical_panes": 4,
+      "pmf": [
+        [
+          0,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ],
+        [
+          1,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          2,
+          {
+            "d": 128,
+            "n": 59
+          }
+        ],
+        [
+          3,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          4,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ]
+      ],
+      "quote": {
+        "clears_floor": true,
+        "materials_available": true,
+        "modeled_tail": {
+          "d": 256,
+          "n": 187
+        },
+        "needed_from_rack": 2,
+        "recommendation": "queue",
+        "windows": 2
+      },
+      "tail_at_least_2": {
+        "d": 256,
+        "n": 187
+      }
+    },
+    "showcase": {
+      "gate_need_2": {
+        "above_floor": true,
+        "chance": {
+          "d": 256,
+          "n": 187
+        },
+        "required": 2
+      },
+      "layout": {
+        "capacity": 8,
+        "padding": 3,
+        "shards": 3
+      },
+      "mean_count": {
+        "d": 1,
+        "n": 2
+      },
+      "pane_a_scans": [
+        "scan-a",
+        "scan-a-return"
+      ],
+      "pane_ids": [
+        "pane-a",
+        "pane-b",
+        "pane-c",
+        "pane-d"
+      ],
+      "physical_panes": 4,
+      "pmf": [
+        [
+          0,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ],
+        [
+          1,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          2,
+          {
+            "d": 128,
+            "n": 59
+          }
+        ],
+        [
+          3,
+          {
+            "d": 64,
+            "n": 15
+          }
+        ],
+        [
+          4,
+          {
+            "d": 256,
+            "n": 9
+          }
+        ]
+      ],
+      "quote": {
+        "clears_floor": true,
+        "materials_available": true,
+        "modeled_tail": {
+          "d": 256,
+          "n": 187
+        },
+        "needed_from_rack": 2,
+        "recommendation": "queue",
+        "windows": 2
+      },
+      "tail_at_least_2": {
+        "d": 256,
+        "n": 187
+      }
+    }
+  }
+}

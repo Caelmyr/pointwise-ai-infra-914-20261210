@@ -12,6 +12,30 @@ def total_expected(panes):
     return expected, expected / len(values), all(value == values[0] for value in values)
 
 
+def item_distribution(opportunities):
+    """Exact success-count law for one independent trial per physical pane.
+
+    Every physical original contributes a Bernoulli trial with its own scored
+    opportunity; scan aliases, shard boundaries, empty slots and arrival
+    order have already been collapsed by the coupon roster.  The recurrence
+    convolves the current count law with the next pane's one-pane law, so
+    merging batches, shuffling shards or stopping at a partially filled last
+    shard all recompute the same item-by-item distribution.  All cells stay
+    exact ``Fraction`` values (the denominator is never averaged away).
+    """
+    pmf = [Fraction(1)]
+    for chance in opportunities:
+        if not 0 <= chance <= 1:
+            raise Rejected('estimate', 'nominal opportunity is outside the unit interval')
+        miss = 1 - chance
+        grown = [Fraction(0)] * (len(pmf) + 1)
+        for count, mass in enumerate(pmf):
+            grown[count] += mass * miss
+            grown[count + 1] += mass * chance
+        pmf = grown
+    return pmf
+
+
 def homogeneous(n, p):
     if not 0 <= p <= 1:
         raise Rejected('estimate', 'nominal opportunity is outside the unit interval')

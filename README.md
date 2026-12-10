@@ -27,6 +27,12 @@ python -m prismbench desk receipt '["first-box"]'
 
 样例 `routine` 是统一验片机会，`showcase` 和 `even` 给两份质检机会录入表。`fixtures/showcase-assembly.json` 提供对应课堂的底座与备用片、两份候选指令及验片回报。每个课堂订单只能预约一份装盒计划。
 
+## 分片成功数预测与 7/10 排产线
+
+预测按实物号逐片做精确卷积（Poisson-binomial）：同一实物的多个扫描别名只算一次，空位不参与，合批、乱序和末片不满都复算同一分布。`showcase` 的四枚实物机会为 `3/4, 3/4, 1/4, 1/4`（`pane-a` 另有 `scan-a-return` 别名），至少两枚合格的机会是 `187/256`，达到 `7/10`；`even` 四枚均为 `1/2`，同一机会是 `11/16`，低于 `7/10`。旧的“取平均后套统一二项”会把两者都算成 `11/16`，现已只保留为 `averaged_chance` 对照字段。因此真实排产入口对同一门槛给出两份决定：`showcase` 免人工凭据排产（`queue`），`even` 被 `yield` 拒绝，只有保存 `{worker,reason}` 复核凭据才能越线。
+
+本次演练的可复现脚本与逐步证据在 [`work/README.md`](work/README.md)：`demo` 普通课、两份试架对照、四种 `showcase` 重导形状、三窗常设盒交付，以及同一原片双扫描的装盒边界与幂等重放。
+
 ## HTTP 柜台
 
 ```bash

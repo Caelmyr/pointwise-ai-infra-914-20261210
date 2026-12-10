@@ -1,0 +1,40 @@
+=== GET /api/healthz
+{"error":"route"}
+HTTP 404
+
+=== POST /api/chance  body=["showcase-estimate",2]
+HTTP 200
+{"chance": {"d": 256, "n": 187}, "estimate": "showcase-estimate", "minimum": 2, "ready": true}
+
+=== POST /api/chance  body=["even-estimate",2]
+HTTP 200
+{"chance": {"d": 16, "n": 11}, "estimate": "even-estimate", "minimum": 2, "ready": true}
+
+=== POST /api/quote  body=[{"plan":"day-plan","order":"open-day","estimate":"showcase-estimate","base":"studio","spare":"demonstrator"}]
+HTTP 200
+{"projection_digest": "d22719e624455903c98f3f1dcecbd01439613add4420c0d543aadc7f8b3c7f28", "quoted": {"clears_floor": true, "materials_available": false, "modeled_tail": {"d": 256, "n": 187}, "needed_from_rack": 2, "recommendation": "hold", "windows": 3}, "run": "showcase", "spec": {"base": "studio", "estimate": "showcase-estimate", "order": "open-day", "plan": "day-plan", "spare": "demonstrator"}}
+
+=== POST /api/quote  body=[{"plan":"even-blocked-plan","order":"even-open-day","estimate":"even-estimate","base":"portable","spare":null}]
+HTTP 200
+{"projection_digest": "b49f056d0c74398c3fc9237f2c1ebe39c0f0c429d12cc542b1b0a3f4b6dc0842", "quoted": {"clears_floor": false, "materials_available": true, "modeled_tail": {"d": 16, "n": 11}, "needed_from_rack": 2, "recommendation": "hold", "windows": 2}, "run": "even", "spec": {"base": "portable", "estimate": "even-estimate", "order": "even-open-day", "plan": "even-blocked-plan", "spare": null}}
+
+=== POST /api/schedule  body=[{"plan":"even-blocked-plan","order":"even-open-day","estimate":"even-estimate","base":"portable","spare":null}]
+HTTP 422
+{"error": "yield", "message": "nominal projection is below the queue threshold"}
+
+=== POST /api/receipt  body=["open-day-box"]
+HTTP 200
+{"base": "studio", "box": "open-day-box", "holder": "lu", "order": "open-day", "received_at": 18, "seal": "5827d8d28e854a1f7bb5f447bba481be1cfc54828af7f9cd7431bda291b4665a", "windows": [{"color": "amber", "kind": "run", "pane": "pane-a", "slot": 1, "source": "scan-a"}, {"color": "blue", "kind": "run", "pane": "pane-b", "slot": 2, "source": "scan-b"}, {"color": "rose", "kind": "certified-spare", "pane": "spare-rose", "slot": 3, "source": "certificate-a"}]}
+
+=== POST /api/view  body=["open-day-box","lu",3]
+HTTP 200
+{"box": "open-day-box", "rotate_to": 1, "slot": 3, "window": {"color": "rose", "kind": "certified-spare", "pane": "spare-rose", "slot": 3, "source": "certificate-a"}}
+
+=== POST /api/series  body=["open-day-box","lu",1,3]
+HTTP 200
+{"box": "open-day-box", "views": [{"box": "open-day-box", "rotate_to": 2, "slot": 1, "window": {"color": "amber", "kind": "run", "pane": "pane-a", "slot": 1, "source": "scan-a"}}, {"box": "open-day-box", "rotate_to": 3, "slot": 2, "window": {"color": "blue", "kind": "run", "pane": "pane-b", "slot": 2, "source": "scan-b"}}, {"box": "open-day-box", "rotate_to": 1, "slot": 3, "window": {"color": "rose", "kind": "certified-spare", "pane": "spare-rose", "slot": 3, "source": "certificate-a"}}]}
+
+=== POST /api/stock  body=["studio"]
+HTTP 200
+{"allocated": 0, "base": "studio", "free": 0, "label": "三窗常设", "quantity": 1, "used": 1, "windows": 3}
+

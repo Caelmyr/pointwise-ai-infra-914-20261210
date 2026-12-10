@@ -1,0 +1,1 @@
+{"estimate":"showcase-estimate","floor":{"d":10,"n":7},"requirements":[{"above_floor":true,"chance":{"d":256,"n":247},"required":1},{"above_floor":true,"chance":{"d":256,"n":187},"required":2},{"above_floor":false,"chance":{"d":256,"n":69},"required":3},{"above_floor":false,"chance":{"d":256,"n":9},"required":4}]}

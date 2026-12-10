@@ -1,0 +1,1 @@
+{"estimate":"even-estimate","floor":{"d":10,"n":7},"requirements":[{"above_floor":true,"chance":{"d":16,"n":15},"required":1},{"above_floor":false,"chance":{"d":16,"n":11},"required":2},{"above_floor":false,"chance":{"d":16,"n":5},"required":3},{"above_floor":false,"chance":{"d":16,"n":1},"required":4}]}

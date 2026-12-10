@@ -58,6 +58,34 @@ class TestPacking(BenchCase):
         self.assertFalse(self.call('instruction', 'plan-a')['already_packed'])
         self.assertEqual(self.call('benches', 'routine', 100)['packed'], [])
 
+    def test_two_scans_of_one_physical_pane_cannot_fill_a_two_window_box(self):
+        self.configure()
+        # Both certified scans alias the same original pane-a.
+        self.call('inspect-many', [self.signed(), self.signed('scan-a-return', minute=11)])
+        with self.assertRaisesRegex(Rejected, 'same physical original'):
+            self.call('pack', self.packed(scans=['scan-a', 'scan-a-return']))
+        # No box is sealed and the reserved base stays held, never charged out.
+        self.assertFalse(self.call('instruction', 'plan-a')['already_packed'])
+        self.assertEqual(self.call('packed-ledger', 'routine'), [])
+        self.assertEqual(self.call('stock', 'portable')['allocated'], 1)
+        self.assertEqual(self.call('stock', 'portable')['used'], 0)
+        self.assertEqual(self.call('consumed-scan', 'routine', 'scan-a')['box'], None)
+        # The genuinely distinct second physical witness completes the box.
+        self.call('inspect', self.signed('scan-b', minute=12))
+        packed = self.call('pack', self.packed(scans=['scan-a', 'scan-b'], minute=20))
+        self.assertEqual([row['pane'] for row in packed['windows']], ['pane-a', 'pane-b'])
+        self.assertEqual(self.call('stock', 'portable')['used'], 1)
+
+    def test_duplicate_physical_scan_attempt_on_wide_plan_keeps_spare_reserved(self):
+        self.configure(wide=True)
+        self.call('inspect-many', [self.signed(), self.signed('scan-a-return', minute=11)])
+        with self.assertRaisesRegex(Rejected, 'same physical original'):
+            self.call('pack', self.packed(scans=['scan-a', 'scan-a-return']))
+        self.assertEqual(self.call('stock', 'studio')['allocated'], 1)
+        self.assertEqual(self.call('stock', 'studio')['used'], 0)
+        self.assertEqual(self.call('spare-status', 'demonstrator')['status'], 'held')
+        self.assertEqual(self.call('packing-totals', 'routine')['packed'], 0)
+
     def test_assembled_plan_rejects_different_box_and_preserves_original(self):
         self.configure()
         self.clear_two()

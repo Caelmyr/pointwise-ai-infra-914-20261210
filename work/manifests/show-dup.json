@@ -1,0 +1,149 @@
+{
+  "racks": [
+    {
+      "book": {
+        "run": "show-dup",
+        "title": "showcase 重复上报",
+        "expected": 4
+      },
+      "shards": [
+        {
+          "run": "show-dup",
+          "shard": "full-report",
+          "slots": [
+            {
+              "scan": "scan-a",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-b",
+              "pane": "pane-b",
+              "color": "blue",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-c",
+              "pane": "pane-c",
+              "color": "green",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-d",
+              "pane": "pane-d",
+              "color": "rose",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-a-return",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "show-dup",
+          "shard": "full-report",
+          "slots": [
+            {
+              "scan": "scan-a",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-b",
+              "pane": "pane-b",
+              "color": "blue",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-c",
+              "pane": "pane-c",
+              "color": "green",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-d",
+              "pane": "pane-d",
+              "color": "rose",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-a-return",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "show-dup",
+          "shard": "same-scan-again",
+          "slots": [
+            {
+              "scan": "scan-a",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "show-dup",
+          "shard": "alias-again",
+          "slots": [
+            {
+              "scan": "scan-a-return",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        }
+      ],
+      "estimate": {
+        "id": "show-dup-estimate",
+        "run": "show-dup"
+      }
+    }
+  ]
+}

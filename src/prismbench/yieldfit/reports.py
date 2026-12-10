@@ -4,7 +4,8 @@ from fractions import Fraction
 
 from ..coupons import Rack
 from ..register import Rejected, encoded, found, identifier, probability, ratio, shape
-from .moments import above_expected, compare_profiles, homogeneous, interval, percentile, plan_lines, spread, tails, total_expected
+from .moments import (above_expected, compare_profiles, interval, item_distribution,
+                      percentile, plan_lines, spread, tails, total_expected)
 
 
 SCHEMA = ('''CREATE TABLE IF NOT EXISTS projections(id TEXT PRIMARY KEY,run TEXT REFERENCES runs(run),
@@ -17,11 +18,20 @@ def inputs(panes):
 
 
 def calculate(panes, expected_count):
+    # The roster already holds one row per physical original (scan aliases are
+    # merged under their pane and empty slots are absent), so each row is one
+    # independent trial with its own scored opportunity.
+    opportunities = [Fraction(item['opportunity']['n'], item['opportunity']['d']) for item in panes]
     expectation, center, is_uniform = total_expected(panes)
-    bins = homogeneous(len(panes), center)
-    return {'present': len(panes), 'required_observations': expected_count, 'complete': len(panes) == expected_count,
-            'mean_count': ratio(expectation), 'nominal_chance': ratio(center), 'is_uniform': is_uniform,
-            'variance': ratio(spread(bins)), 'method': 'nominal-model',
+    bins = item_distribution(opportunities)
+    return {'present': len(panes), 'required_observations': expected_count,
+            'complete': len(panes) == expected_count,
+            'mean_count': ratio(expectation),
+            # The old desk averaged the opportunities and assumed one uniform
+            # binomial; retain that proxy only as a labelled comparison field.
+            'averaged_chance': ratio(center), 'nominal_chance': ratio(center),
+            'is_uniform': is_uniform,
+            'variance': ratio(spread(bins)), 'method': 'shard-itemwise',
             'distribution': [{'count': j, 'chance': ratio(value)} for j, value in enumerate(bins)],
             'survivals': tails(bins)}
 
