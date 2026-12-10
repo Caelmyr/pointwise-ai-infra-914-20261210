@@ -1,0 +1,96 @@
+{
+  "bases": [
+    {
+      "base": "portable",
+      "label": "两窗便携",
+      "windows": 2,
+      "quantity": 1
+    },
+    {
+      "base": "studio",
+      "label": "三窗常设",
+      "windows": 3,
+      "quantity": 1
+    }
+  ],
+  "spare": {
+    "spare": "demonstrator",
+    "color": "rose",
+    "witness": "certificate-a",
+    "glass": "spare-rose"
+  },
+  "booking": {
+    "order": "open-day",
+    "run": "showcase",
+    "classroom": "光学体验桌",
+    "minimum_chance": {
+      "n": 7,
+      "d": 10
+    }
+  },
+  "plans": {
+    "wide": {
+      "plan": "day-plan",
+      "order": "open-day",
+      "estimate": "showcase-estimate",
+      "base": "studio",
+      "spare": "demonstrator"
+    },
+    "compact": {
+      "plan": "day-plan",
+      "order": "open-day",
+      "estimate": "showcase-estimate",
+      "base": "portable",
+      "spare": null
+    }
+  },
+  "inspections": [
+    {
+      "run": "showcase",
+      "scan": "scan-a",
+      "operator": "lin",
+      "minute": 10,
+      "result": "clear"
+    },
+    {
+      "run": "showcase",
+      "scan": "scan-a-return",
+      "operator": "lin",
+      "minute": 11,
+      "result": "clear"
+    },
+    {
+      "run": "showcase",
+      "scan": "scan-b",
+      "operator": "lin",
+      "minute": 12,
+      "result": "clear"
+    },
+    {
+      "run": "showcase",
+      "scan": "scan-c",
+      "operator": "lin",
+      "minute": 13,
+      "result": "returned"
+    },
+    {
+      "run": "showcase",
+      "scan": "scan-d",
+      "operator": "lin",
+      "minute": 14,
+      "result": "returned"
+    }
+  ],
+  "pack": {
+    "plan": "day-plan",
+    "box": "open-day-box",
+    "scans": [
+      "scan-a",
+      "scan-b"
+    ],
+    "minute": 16,
+    "packer": "xu"
+  },
+  "teacher": "lu",
+  "receive_minute": 18
+}

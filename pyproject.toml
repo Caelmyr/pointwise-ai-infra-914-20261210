@@ -1,0 +1,6 @@
+[project]
+name = "prismbench"
+version = "1.0.0"
+description = "Estimate the yield, pack and hand off kaleidoscope teaching kits"
+requires-python = ">=3.11"
+dependencies = []

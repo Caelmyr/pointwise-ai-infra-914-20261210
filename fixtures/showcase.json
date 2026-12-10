@@ -1,0 +1,83 @@
+{
+  "racks": [
+    {
+      "book": {
+        "run": "showcase",
+        "title": "万花筒彩窗试架",
+        "expected": 4
+      },
+      "shards": [
+        {
+          "run": "showcase",
+          "shard": "north",
+          "slots": [
+            {
+              "scan": "scan-a",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            null,
+            {
+              "scan": "scan-b",
+              "pane": "pane-b",
+              "color": "blue",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "showcase",
+          "shard": "south",
+          "slots": [
+            null,
+            {
+              "scan": "scan-c",
+              "pane": "pane-c",
+              "color": "green",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            },
+            {
+              "scan": "scan-d",
+              "pane": "pane-d",
+              "color": "rose",
+              "opportunity": {
+                "n": 1,
+                "d": 4
+              }
+            }
+          ]
+        },
+        {
+          "run": "showcase",
+          "shard": "repeat",
+          "slots": [
+            {
+              "scan": "scan-a-return",
+              "pane": "pane-a",
+              "color": "amber",
+              "opportunity": {
+                "n": 3,
+                "d": 4
+              }
+            },
+            null
+          ]
+        }
+      ],
+      "estimate": {
+        "id": "showcase-estimate",
+        "run": "showcase"
+      }
+    }
+  ]
+}
